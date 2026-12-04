@@ -3,3 +3,4 @@
 ## 5.12.0 — 2026-12-04
 
 - First version. The registration data for the Gemini app (`connected-app.json`), the review guide and the check that the data satisfies the rules Google states (`scripts/validate.py`). Gemini connects to the same remote MCP server and the same OAuth authorization as the Claude and Codex/ChatGPT plugins; nothing is installed. Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. The app is not registered with Google yet.
+- Connected the Gemini app to `https://vault.thegram.one/mcp` as a custom app on 2026-12-04 and wrote down what happens: no client ID or secret is entered, because Gemini signs in with a client ID metadata document that Thegram's sign-in server accepts. Corrected the README and the review guide, which said a registered Logto application was needed for that route.

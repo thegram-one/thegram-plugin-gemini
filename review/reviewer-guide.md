@@ -8,7 +8,7 @@ Use a Google Account that meets Google's conditions for custom apps (18 or over,
 
 1. Go to [gemini.google.com/devmode](https://gemini.google.com/devmode).
 2. In **Choose an app**, pick `Thegram` if it is registered in Connected Console, or click **+ Create new** and enter `https://vault.thegram.one/mcp` as a custom app.
-3. Open the **Authentication** tab. Thegram has no Dynamic Client Registration, so use the Client ID and Client secret of the Thegram application for Gemini. Sign in to Thegram and consent.
+3. Open the **Authentication** tab. A custom app in the Gemini app signed in with no client ID or secret (tried 2026-12-04: Gemini uses its own client ID metadata document, which Thegram's sign-in server accepts); whether Developer Mode does the same has not been tried. For the registered connected app use the credentials entered in Connected Console. Sign in to Thegram and consent.
 
 ## Check
 
