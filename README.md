@@ -7,19 +7,24 @@ This repository holds what Thegram registers with Google for the Gemini app. It 
 ## What the server gives Gemini
 
 - **Endpoint.** `https://vault.thegram.one/mcp`, Streamable HTTP. Without a token it answers `401` with `resource_metadata`, which names `https://vault.thegram.one/.well-known/oauth-protected-resource/mcp` and the authorization server `https://auth.thegram.one/oidc`.
-- **Authorization.** OAuth authorization code with PKCE (`S256`); scopes `openid profile email offline_access`. The authorization server publishes its metadata at `/oidc/.well-known/oauth-authorization-server` and `/oidc/.well-known/openid-configuration` (both answer `200`) and lists `code` among its response types.
+- **Authorization.** OAuth authorization code with PKCE (`S256`); scopes `openid profile email offline_access`. The authorization server publishes its metadata at `/oidc/.well-known/oauth-authorization-server` and `/oidc/.well-known/openid-configuration` (both answer `200`), lists `code` among its response types, has no `registration_endpoint`, and states `client_id_metadata_document_supported: true`: a client may use the address of its own metadata document as its client ID. Gemini's custom apps do (see below).
 - **Protocol.** The gateway negotiates MCP `2025-11-25`, `2025-06-18` or `2025-03-26`; Google supports up to `2025-11-25`.
 - **Answers.** Every tool answer carries its data as text content and as `structuredContent`; Google's platform reads text content today.
 - **The same tools as the other OAuth plugins.** `vault_connect`, which reads the services a person connected, is listed to API keys only, so it is not part of this app. The tools the server lists are the ones Developer Mode shows under **Tool Schemas**.
 
 ## Connect as a custom app
 
-Google's requirements, from [Connect & manage custom apps for Gemini Apps](https://support.google.com/gemini/answer/17209137) (it says "for now"): 18 or over and in the US, a personal Google Account (not a work or school account), History on, English only, and the custom app is added in the Gemini web app and then also works in the mobile app.
+Google's requirements, from [Connect & manage custom apps for Gemini Apps](https://support.google.com/gemini/answer/17209137) (it says "for now"): 18 or over and in the US, a personal Google Account (not a work or school account), History on, English only, and the custom app is added in the Gemini web app and then also works in the mobile app. The connection below was made on 2026-12-04 with a personal account whose Gemini is in Korean, so the conditions Google lists may not all be enforced.
 
-1. In [gemini.google.com](https://gemini.google.com/), open **Settings > Connected Apps** (or **Personal Intelligence > Connected Apps**).
-2. Under **Custom apps**, enter `https://vault.thegram.one/mcp`.
-3. Thegram's authorization server has no Dynamic Client Registration (`registration_endpoint` is `null`), so click **Show more** next to **Advanced features** and enter the Client ID and Client secret of the Thegram application for Gemini (see below).
-4. Click **Next** and sign in to Thegram. Enter `@` and pick **Thegram** to make Gemini use it for a prompt.
+1. Open [gemini.google.com/customize/connectors](https://gemini.google.com/customize/connectors) (Korean UI: **맞춤설정 > 커넥터**; Google's help page calls this *Connected Apps*) and press **Custom** (**맞춤**).
+2. Enter `https://vault.thegram.one/mcp` as the MCP server URL. Leave the client ID and secret fields under the advanced settings (**추가 설정**) empty, and press **Next** (**다음**).
+3. Agree to the notice about custom apps and press **Connect**, then agree to Google's account-linking notice.
+4. Sign in to Thegram on the **Authorize Google** page and press **Authorize**. It asks for the account's name and email only; the vaults the app may use are chosen afterwards in Thegram under **Settings > Connect AI** (**설정 › AI 연결**).
+5. Gemini syncs the tools (`vault_query`, `vault_read`, `vault_add`, `vault_change`) and offers **Save custom app** (**맞춤 앱 저장**); press **Connect** (**연결**). In a chat, type `@` and pick **Thegram**.
+
+What happens in step 4: Gemini signs in with a client ID metadata document, `https://accountlinking.google.com/clientidmetadata/user_bound_provider/user_bound_custom-mcp-<id>`, whose client name is "Google" and whose redirect URIs are `https://oauth-redirect[-sandbox|-test].googleusercontent.com/{r,a}/user_bound_custom-mcp-<id>`. Thegram's sign-in server accepts it without a registered application, and Thegram lists the connection under **Settings > Connect AI** as **Gemini** (an earlier web app listed it as "Google"), as it lists Claude and ChatGPT.
+
+First read-only question tried, `@Thegram` and "which vaults can I reach and what are the three newest documents": Gemini listed the 8 vaults with their levels (write or read) and three document titles. The `vault_query` calls it made took between 4 and 25 seconds each on the server.
 
 [Developer Mode](https://gemini.google.com/devmode) shows the tool schemas and every call, and tests the sign-in; `review/reviewer-guide.md` lists what to check.
 
@@ -30,16 +35,16 @@ The data to enter is in `connected-app.json`; `scripts/validate.py` checks it ag
 1. Create a connected app of type MCP server, name `Thegram`, category Productivity.
 2. Enter the app details from `connected-app.json` and upload `assets/logo.png`.
 3. Enter `https://vault.thegram.one/mcp`, download the verification token and serve it at `https://vault.thegram.one/.well-known/google-connected-apps` (HTTP 200 with no redirect). It answers `404` today.
-4. Choose **User-delegated (Authorization Code)** and **Pre-registered**. Copy the app-specific redirect URIs the console shows into the Logto application below, then enter its Client ID and Client secret.
+4. Choose **User-delegated (Authorization Code)** and **Pre-registered**. Copy the app-specific redirect URIs the console shows into the Logto application described in the next section, then enter its Client ID and Client secret.
 5. Sign in as a developer to sync the tools, choose where the app is available, add testers (`@gmail.com` accounts), test, and send it for review. Google snapshots the tool list when it syncs; a later schema change needs a new version of the connected app.
 
-## The Thegram application in Logto
+## Credentials for the Connected Console route
 
-Thegram signs in through Logto (`https://auth.thegram.one`). Create one third-party application of type **Traditional web** (it has a client secret; Logto shows its users a consent screen):
+Custom apps need none. A connected app registered in Google Connected Console is entered with a Client ID and secret (**Pre-registered**), unless Console accepts a client ID metadata document too; that has not been tried. For the pre-registered case, create one third-party application of type **Traditional web** in Logto (`https://auth.thegram.one`; it has a client secret and Logto shows its users a consent screen):
 
 - **Redirect URIs.** The six patterns in `connected-app.json` and the app-specific URIs from Connected Console. Logto allows `*` in the path of a Traditional web application's redirect URIs.
 - **Refresh tokens.** Google asks the server not to rotate the refresh token (persistent linking). Logto's *Rotate refresh token* is a setting of each application, on by default; turn it off for this one.
-- **Where it shows up.** After a person consents, the application appears in Thegram under **Settings > Connected agents** like any approved third-party app, with its own vault grants.
+- **Where it shows up.** After a person consents, the application appears in Thegram under **Settings > Connect AI** like any approved third-party app, with its own vault levels.
 
 ## What to expect in review
 
