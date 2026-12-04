@@ -1,0 +1,40 @@
+{
+  "name": "Thegram",
+  "version": "5.12.0",
+  "category": "Productivity",
+  "connectionType": "MCP server",
+  "mcpEndpoint": "https://vault.thegram.one/mcp",
+  "description": "Search, cite and count what your Thegram knowledge base holds, and save a note to it when you ask.",
+  "capabilities": [
+    "Search and cite linked goals, decisions, requirements and sources",
+    "Exact counts and rankings across a vault",
+    "Typed records with every change kept as history",
+    "GramHub data next to your own knowledge",
+    "Save a note to your vault when you ask"
+  ],
+  "examplePrompts": [
+    "@Thegram what did we decide about the launch date, and what evidence supports it?",
+    "@Thegram which risks and blockers are open in our AX program, and who owns them?",
+    "Ask Thegram what changed in our requirements this week"
+  ],
+  "termsOfServiceUrl": "https://vault.thegram.one/legal/terms",
+  "privacyPolicyUrl": "https://vault.thegram.one/legal/privacy",
+  "websiteUrl": "https://thegram.one",
+  "icon": "assets/logo.png",
+  "authorization": {
+    "model": "user-delegated",
+    "clientRegistration": "pre-registered",
+    "authorizationServer": "https://auth.thegram.one/oidc",
+    "protectedResourceMetadata": "https://vault.thegram.one/.well-known/oauth-protected-resource/mcp",
+    "pkce": "S256",
+    "scopes": ["openid", "profile", "email", "offline_access"],
+    "allowedRedirectUris": [
+      "https://oauth-redirect.googleusercontent.com/r/*",
+      "https://oauth-redirect-sandbox.googleusercontent.com/r/*",
+      "https://oauth-redirect-test.googleusercontent.com/r/*",
+      "https://oauth-redirect.googleusercontent.com/a/*",
+      "https://oauth-redirect-sandbox.googleusercontent.com/a/*",
+      "https://oauth-redirect-test.googleusercontent.com/a/*"
+    ]
+  }
+}

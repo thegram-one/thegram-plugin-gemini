@@ -1,0 +1,8 @@
+.DS_Store
+.env
+*.token
+*.zip
+# Local machine state that must never be committed.
+evidence/
+.orca/
+__pycache__/
