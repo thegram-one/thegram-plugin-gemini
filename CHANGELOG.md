@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.14.2 — 2026-12-07
+
+- Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions, which now tell an agent to read `@guide/types` and `@guide/body` before the first write and to write only what is true now.
+
 ## 5.14.1 — 2026-12-06
 
 - Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions, which now tell an agent to read `WORK.md` before task work.
