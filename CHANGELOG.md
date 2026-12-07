@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.15.0 — 2026-12-07
+
+- Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; the server lists an API key the same tools as an OAuth app, and Gemini reads the server's instructions, which now tell an agent to answer a question about an uploaded file from its content, by the file's name (thegram-vault PR 804).
+
 ## 5.14.2 — 2026-12-07
 
 - Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions, which now tell an agent to read `@guide/types` and `@guide/body` before the first write and to write only what is true now.
