@@ -10,7 +10,7 @@ This repository holds what Thegram registers with Google for the Gemini app. It 
 - **Authorization.** OAuth authorization code with PKCE (`S256`); scopes `openid profile email offline_access`. The authorization server publishes its metadata at `/oidc/.well-known/oauth-authorization-server` and `/oidc/.well-known/openid-configuration` (both answer `200`), lists `code` among its response types, has no `registration_endpoint`, and states `client_id_metadata_document_supported: true`: a client may use the address of its own metadata document as its client ID. Gemini's custom apps do (see below).
 - **Protocol.** The gateway negotiates MCP `2025-11-25`, `2025-06-18` or `2025-03-26`; Google supports up to `2025-11-25`.
 - **Answers.** Every tool answer carries its data as text content and as `structuredContent`; Google's platform reads text content today.
-- **The same tools as the other OAuth plugins.** `vault_connect`, which reads the services a person connected, is listed to API keys only, so it is not part of this app. The tools the server lists are the ones Developer Mode shows under **Tool Schemas**.
+- **The same tools as the other OAuth plugins.** The server lists an OAuth app and an API key the same tools, so no file tool or connected-service tool is part of this app. The tools the server lists are the ones Developer Mode shows under **Tool Schemas**.
 
 ## Connect as a custom app
 
