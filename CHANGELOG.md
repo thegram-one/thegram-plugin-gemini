@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.16.0 — 2026-12-10
+
+- Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions, which now tell an agent to file a person's own to-do or appointment with one `vault_add` note call (`type` task or event), shown in their Thegram home and schedule (thegram-vault PRs 822, 823, 824).
+
 ## 5.15.0 — 2026-12-07
 
 - Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; the server lists an API key the same tools as an OAuth app, and Gemini reads the server's instructions, which now tell an agent to answer a question about an uploaded file from its content, by the file's name (thegram-vault PR 804).
