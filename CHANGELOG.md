@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.17.0 — 2026-12-16
+
+- Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions and tool list, which now include a sixth tool, `vault_curate` settles what a write may have made doubtful; in a vault where curation is off it answers `done` with reason `off` and changes nothing.
+
 ## 5.16.0 — 2026-12-10
 
 - Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions, which now tell an agent to file a person's own to-do or appointment with one `vault_add` note call (`type` task or event), shown in their Thegram home and schedule (thegram-vault PRs 822, 823, 824).
