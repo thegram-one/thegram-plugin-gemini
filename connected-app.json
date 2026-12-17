@@ -13,8 +13,8 @@
     "Save a note to your vault when you ask"
   ],
   "examplePrompts": [
-    "@Thegram what did we decide about the launch date, and what evidence supports it?",
-    "@Thegram which risks and blockers are open in our AX program, and who owns them?",
+    "@thegram what did we decide about the launch date, and what evidence supports it?",
+    "@thegram which risks and blockers are open in our AX program, and who owns them?",
     "Ask thegram what changed in our requirements this week"
   ],
   "termsOfServiceUrl": "https://vault.thegram.one/legal/terms",

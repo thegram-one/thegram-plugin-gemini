@@ -18,7 +18,7 @@ Use a Google Account that meets Google's conditions for custom apps (18 or over,
 | **Tool Schemas** | **Sync schema** lists the tools the server lists to an OAuth app (the same as to an API key, with no file tools). Every tool that changes documents shows **Destructive** or is not **Read-only**, and a tool that only reads shows **Read-only**. Read each description as Google's [standards](https://developers.google.com/connected-apps/mcp/server-optimization) ask: what it is for, where its arguments come from, formats. Note any tool Gemini parses differently from the server's schema. |
 | **Event Log** | Each tool call returns `200`; read the request and the response, and confirm the answer text is readable without `structuredContent`. Note latency and payload size of the largest answer. |
 | **Environment** | Set another language and another date; the answers still make sense. |
-| **Chat preview** | Run each example prompt in `connected-app.json`: the two that start with `@Thegram` and the one that names thegram in a sentence. Then ask a question that does not name thegram and see whether Gemini picks the app by itself. |
+| **Chat preview** | Run each example prompt in `connected-app.json`: the two that start with `@thegram` and the one that names thegram in a sentence. Then ask a question that does not name thegram and see whether Gemini picks the app by itself. |
 
 ## Writing
 

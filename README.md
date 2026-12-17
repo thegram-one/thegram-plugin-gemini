@@ -24,7 +24,7 @@ Google's requirements, from [Connect & manage custom apps for Gemini Apps](https
 
 What happens in step 4: Gemini signs in with a client ID metadata document, `https://accountlinking.google.com/clientidmetadata/user_bound_provider/user_bound_custom-mcp-<id>`, whose client name is "Google" and whose redirect URIs are `https://oauth-redirect[-sandbox|-test].googleusercontent.com/{r,a}/user_bound_custom-mcp-<id>`. thegram's sign-in server accepts it without a registered application, and thegram lists the connection under **Settings > Connect AI** as **Gemini** (an earlier web app listed it as "Google"), as it lists Claude and ChatGPT.
 
-First read-only question tried, `@Thegram` and "which vaults can I reach and what are the three newest documents": Gemini listed the 8 vaults with their levels (write or read) and three document titles. The `vault_query` calls it made took between 4 and 25 seconds each on the server.
+First read-only question tried, `@thegram` and "which vaults can I reach and what are the three newest documents": Gemini listed the 8 vaults with their levels (write or read) and three document titles. The `vault_query` calls it made took between 4 and 25 seconds each on the server.
 
 [Developer Mode](https://gemini.google.com/devmode) shows the tool schemas and every call, and tests the sign-in; `review/reviewer-guide.md` lists what to check.
 
