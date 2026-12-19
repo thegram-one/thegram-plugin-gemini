@@ -1,6 +1,6 @@
 # Thegram for Gemini
 
-Thegram is the AI knowledge base for enterprise AX: it turns scattered documents and decisions into linked goals, decisions, requirements, evidence and sources that people, Thegram AI and Gemini read as one record, with every change kept as history. In the Gemini app you ask Gemini to find an earlier decision, list a project's open risks, count records exactly, or save a note.
+Thegram is the AI knowledge base for enterprise AX: it turns scattered documents and decisions into linked goals, decisions, requirements, evidence and sources that people and Gemini read as one record, with every change kept as history. In the Gemini app you ask Gemini to find an earlier decision, list a project's open risks, count records exactly, or save a note.
 
 This repository holds what Thegram registers with Google for the Gemini app. It is the Gemini counterpart of [thegram-plugin](https://github.com/thegram-one/thegram-plugin) (Claude) and [thegram-plugin-codex](https://github.com/thegram-one/thegram-plugin-codex) (Codex and ChatGPT). Nothing is installed in Gemini: a person adds a *custom app* by its MCP server URL, and a published app is a *connected app* registered in Google Connected Console. Both reach the same remote MCP server and the same OAuth authorization as the other two plugins.
 

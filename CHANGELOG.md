@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README no longer names Thegram AI as a reader of the records. No tool or permission changes.
+
 ## 5.17.0 — 2026-12-16
 
 - Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions and tool list, which now include a sixth tool, `vault_curate` settles what a write may have made doubtful; in a vault where curation is off it answers `done` with reason `off` and changes nothing.
