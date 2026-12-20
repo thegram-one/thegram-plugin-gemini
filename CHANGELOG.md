@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: the custom-app steps use the current Gemini labels (**Create custom app** / **맞춤 앱 만들기**, **Connect to MCP server** / **MCP 서버에 연결**), and record the 2026-12-20 check in which the existing custom app answered an `@Thegram` read-only question. No registration data changes.
+
 ## 5.18.0 — 2026-12-20
 
 - Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions, which now send an agent to one short guide, `@guide/write`, read with the document before its first write, and take a write's receipt as what was stored.
