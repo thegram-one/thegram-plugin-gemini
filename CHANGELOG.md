@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 5.18.0 — 2026-12-20
 
+- Released at the same version as the Claude, Codex/ChatGPT and API-key plugins. Only the registration data's `version` moves; Gemini reads the server's instructions, which now send an agent to one short guide, `@guide/write`, read with the document before its first write, and take a write's receipt as what was stored.
 - README no longer names Thegram AI as a reader of the records. No tool or permission changes.
 
 ## 5.17.0 — 2026-12-16
