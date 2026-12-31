@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 5.21.0 — 2026-12-31
 
+- Thegram has one tool now, `vault_drive`: the vaults as a drive, used with commands such as `ls`, `cat`, `search` and `cat > file`. The README names it instead of the old tools. The old tools are in no list any more; the server still answers an app that was synced with them.
+- The Thegram CLI and the plugins for Claude, ChatGPT and Gemini have one version from here on. No changes to the endpoint, permissions or sign-in.
 - README: the custom-app steps use the current Gemini labels (**Create custom app** / **맞춤 앱 만들기**, **Connect to MCP server** / **MCP 서버에 연결**), and record the 2026-12-20 check in which the existing custom app answered an `@Thegram` read-only question. No registration data changes.
 
 ## 5.18.0 — 2026-12-20
