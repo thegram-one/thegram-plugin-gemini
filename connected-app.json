@@ -1,6 +1,6 @@
 {
   "name": "Thegram",
-  "version": "5.21.0",
+  "version": "5.21.1",
   "category": "Productivity",
   "connectionType": "MCP server",
   "mcpEndpoint": "https://vault.thegram.one/mcp",
@@ -9,7 +9,6 @@
     "Search and cite linked goals, decisions, requirements and sources",
     "Exact counts and rankings across a vault",
     "Typed records with every change kept as history",
-    "GramHub data next to your own knowledge",
     "Save a note to your vault when you ask"
   ],
   "examplePrompts": [

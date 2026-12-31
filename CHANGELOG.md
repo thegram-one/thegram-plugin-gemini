@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.21.1 — 2026-12-31
+
+- GramHub is gone: the registration data no longer names it. No changes to the endpoint, permissions or sign-in.
+
 ## 5.21.0 — 2026-12-31
 
 - Thegram has one tool now, `vault_drive`: the vaults as a drive, used with commands such as `ls`, `cat`, `search` and `cat > file`. The README names it instead of the old tools. The old tools are in no list any more; the server still answers an app that was synced with them.
