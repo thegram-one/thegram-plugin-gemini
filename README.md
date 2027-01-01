@@ -20,7 +20,7 @@ Google's requirements, from [Connect & manage custom apps for Gemini Apps](https
 2. In **Connect to MCP server** (**MCP 서버에 연결**), enter `https://vault.thegram.one/mcp` as the MCP server URL (**MCP 서버 URL**). Leave the client ID and secret fields under the advanced settings (**추가 설정 자세히 보기**: **클라이언트 ID**, **클라이언트 비밀번호**) empty, and press **Next** (**다음**).
 3. Agree to the notice about custom apps and press **Connect**, then agree to Google's account-linking notice.
 4. Sign in to Thegram on the **Authorize Google** page and press **Authorize**. It asks for the account's name and email only; the vaults the app may use are chosen afterwards in Thegram under **Settings > Connect AI** (**설정 › AI 연결**).
-5. Gemini syncs the server's one tool, `vault_drive`, and offers **Save custom app** (**맞춤 앱 저장**); press **Connect** (**연결**). In a chat, type `@` and pick **Thegram**.
+5. Gemini syncs the server's two tools, `drive_read` and `drive_write`, and offers **Save custom app** (**맞춤 앱 저장**); press **Connect** (**연결**). In a chat, type `@` and pick **Thegram**.
 
 What happens in step 4: Gemini signs in with a client ID metadata document, `https://accountlinking.google.com/clientidmetadata/user_bound_provider/user_bound_custom-mcp-<id>`, whose client name is "Google" and whose redirect URIs are `https://oauth-redirect[-sandbox|-test].googleusercontent.com/{r,a}/user_bound_custom-mcp-<id>`. Thegram's sign-in server accepts it without a registered application, and Thegram lists the connection under **Settings > Connect AI** as **Gemini** (an earlier web app listed it as "Google"), as it lists Claude and ChatGPT.
 
@@ -48,7 +48,7 @@ Custom apps need none. A connected app registered in Google Connected Console is
 
 ## What to expect in review
 
-- Thegram has one tool, `vault_drive`, which takes a command line in `cmd`: it reads, writes and deletes. Google's [integration standards](https://developers.google.com/connected-apps/mcp/server-optimization) prefer atomic tools with flat schemas and flag broad ones, so review may ask for changes.
+- Thegram has two tools, each of which takes a command line in `cmd`: `drive_read` only reads, `drive_write` writes and deletes. Google's [integration standards](https://developers.google.com/connected-apps/mcp/server-optimization) prefer atomic tools with flat schemas and flag broad ones, so review may ask for changes.
 - Review needs a test account with realistic data and two-factor authentication off, and testing instructions, given to the Google representative. They are not kept in this repository.
 - Where the app is available (countries and languages) is chosen in Connected Console.
 
