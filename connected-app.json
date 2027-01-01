@@ -1,19 +1,19 @@
 {
   "name": "Thegram",
-  "version": "5.22.0",
+  "version": "5.23.0",
   "category": "Productivity",
   "connectionType": "MCP server",
   "mcpEndpoint": "https://vault.thegram.one/mcp",
-  "description": "Search, cite and count what your Thegram knowledge base holds, and save a note to it when you ask.",
+  "description": "Search, read and cite the documents, decisions and files in Thegram, your shared drive of knowledge, and save something to it when you ask.",
   "capabilities": [
-    "Search and cite linked goals, decisions, requirements and sources",
-    "Exact counts and rankings across a vault",
-    "Typed records with every change kept as history",
-    "Save a note to your vault when you ask"
+    "Search and cite documents and the decisions, requirements, failures and events in them",
+    "List and count records, and see what changed",
+    "Read uploaded Word, Excel, PowerPoint and PDF files by their content",
+    "Save a note, a document or an appointment when you ask"
   ],
   "examplePrompts": [
-    "@Thegram what did we decide about the launch date, and what evidence supports it?",
-    "@Thegram which risks and blockers are open in our AX program, and who owns them?",
+    "@Thegram what did we decide about the launch date, and why?",
+    "@Thegram what did we try for the launch that did not work?",
     "Ask Thegram what changed in our requirements this week"
   ],
   "termsOfServiceUrl": "https://vault.thegram.one/legal/terms",

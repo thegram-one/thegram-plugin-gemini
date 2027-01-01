@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.23.0 — 2027-01-01
+
+- The registration data and the README describe Thegram as what it is, a shared drive of knowledge for you and your teams: documents and the decisions, requirements, failures and events recorded in them, skills, and files of any kind but video. The description, the capabilities and two example prompts are new.
+- Gemini has the skills its person chose to have: their own, and a shared one they added on the web.
+- What the server tells Gemini at the start is shorter, and its built-in skill is one file.
+- No changes to the endpoint, permissions or sign-in.
+
 ## 5.22.0 — 2027-01-01
 
 - The drive is two tools now: `drive_read` takes the commands that look (`ls`, `cat`, `search`, `records` and more), changes nothing and is marked read-only, and `drive_write` takes those that change (`cat > file`, `sed -i`, `set`, `note`, `rm` and more). The commands and the paths are the same. A call holds commands of one tool. `vault_drive` is in no list any more; the server still answers an app that knows it. The README says so. An app that was synced before keeps working; sync it again to get the two tools. No changes to the endpoint, permissions or sign-in.

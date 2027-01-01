@@ -1,6 +1,8 @@
 # Thegram for Gemini
 
-Thegram is the AI knowledge base for enterprise AX: it turns scattered documents and decisions into linked goals, decisions, requirements, evidence and sources that people and Gemini read as one record, with every change kept as history. In the Gemini app you ask Gemini to find an earlier decision, list a project's open risks, count records exactly, or save a note.
+Thegram is a shared drive of knowledge for you and your teams: documents and the decisions, requirements, failures and events recorded in them, skills, and files of any kind but video. Every change is kept as history, and an answer names the document it rests on.
+
+In the Gemini app you ask Gemini to find an earlier decision and its reason, list the requirements of a project, read an uploaded file, or save a note.
 
 This repository holds what Thegram registers with Google for the Gemini app. It is the Gemini counterpart of [thegram-plugin](https://github.com/thegram-one/thegram-plugin) (Claude) and [thegram-plugin-codex](https://github.com/thegram-one/thegram-plugin-codex) (Codex and ChatGPT). Nothing is installed in Gemini: a person adds a *custom app* by its MCP server URL, and a published app is a *connected app* registered in Google Connected Console. Both reach the same remote MCP server and the same OAuth authorization as the other two plugins.
 
@@ -19,10 +21,10 @@ Google's requirements, from [Connect & manage custom apps for Gemini Apps](https
 1. Open [gemini.google.com/customize/connectors](https://gemini.google.com/customize/connectors) (Korean UI: **맞춤설정 > 커넥터**; Google's help page calls this *Connected Apps*) and press **Create custom app** (**맞춤 앱 만들기**; checked 2026-12-20).
 2. In **Connect to MCP server** (**MCP 서버에 연결**), enter `https://vault.thegram.one/mcp` as the MCP server URL (**MCP 서버 URL**). Leave the client ID and secret fields under the advanced settings (**추가 설정 자세히 보기**: **클라이언트 ID**, **클라이언트 비밀번호**) empty, and press **Next** (**다음**).
 3. Agree to the notice about custom apps and press **Connect**, then agree to Google's account-linking notice.
-4. Sign in to Thegram on the **Authorize Google** page and press **Authorize**. It asks for the account's name and email only; the vaults the app may use are chosen afterwards in Thegram under **Settings > Connect AI** (**설정 › AI 연결**).
+4. Sign in to Thegram on the **Authorize Google** page and press **Authorize**. It asks for the account's name and email only; the vaults the app may use are chosen afterwards in Thegram under **Settings > AI connections** (**설정 › AI 연결**).
 5. Gemini syncs the server's two tools, `drive_read` and `drive_write`, and offers **Save custom app** (**맞춤 앱 저장**); press **Connect** (**연결**). In a chat, type `@` and pick **Thegram**.
 
-What happens in step 4: Gemini signs in with a client ID metadata document, `https://accountlinking.google.com/clientidmetadata/user_bound_provider/user_bound_custom-mcp-<id>`, whose client name is "Google" and whose redirect URIs are `https://oauth-redirect[-sandbox|-test].googleusercontent.com/{r,a}/user_bound_custom-mcp-<id>`. Thegram's sign-in server accepts it without a registered application, and Thegram lists the connection under **Settings > Connect AI** as **Gemini** (an earlier web app listed it as "Google"), as it lists Claude and ChatGPT.
+What happens in step 4: Gemini signs in with a client ID metadata document, `https://accountlinking.google.com/clientidmetadata/user_bound_provider/user_bound_custom-mcp-<id>`, whose client name is "Google" and whose redirect URIs are `https://oauth-redirect[-sandbox|-test].googleusercontent.com/{r,a}/user_bound_custom-mcp-<id>`. Thegram's sign-in server accepts it without a registered application, and Thegram lists the connection under **Settings > AI connections** as **Gemini** (an earlier web app listed it as "Google"), as it lists Claude and ChatGPT.
 
 First read-only question tried, `@Thegram` and "which vaults can I reach and what are the three newest documents": Gemini listed the 8 vaults with their levels (write or read) and three document titles. That was with the tools the server listed then; each call took between 4 and 25 seconds on the server. Checked again on 2026-12-20 against the server that ships plugin 5.18.0: the same custom app, asked the same question read-only with `@Thegram`, listed the 6 vaults it could reach and the three most recently changed documents.
 
@@ -44,7 +46,7 @@ Custom apps need none. A connected app registered in Google Connected Console is
 
 - **Redirect URIs.** The six patterns in `connected-app.json` and the app-specific URIs from Connected Console. Logto allows `*` in the path of a Traditional web application's redirect URIs.
 - **Refresh tokens.** Google asks the server not to rotate the refresh token (persistent linking). Logto's *Rotate refresh token* is a setting of each application, on by default; turn it off for this one.
-- **Where it shows up.** After a person consents, the application appears in Thegram under **Settings > Connect AI** like any approved third-party app, with its own vault levels.
+- **Where it shows up.** After a person consents, the application appears in Thegram under **Settings > AI connections** like any approved third-party app, with its own vault levels.
 
 ## What to expect in review
 
