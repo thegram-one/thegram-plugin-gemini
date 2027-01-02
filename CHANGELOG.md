@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.24.3 — 2027-01-02
+
+- No change of its own; it keeps the one version it shares with the CLI and the other plugins.
+
 ## 5.24.0 — 2027-01-01
 
 - The drive is three tools now: `vault_read` looks and changes nothing (`ls`, `cat`, `search`, `records` and more), `vault_add` adds and never writes over what is there (`cat > file`, `note`, `comment`, `upload`), and `vault_change` changes or removes what is there (`sed -i`, `patch`, `set`, `mv`, `rm`, `undo`, `edit`). Each command is of one tool, and a call holds commands of one tool. `drive_read` and `drive_write` are gone: a conversation that was open before the change starts anew, or connects again.
