@@ -1,6 +1,6 @@
 {
   "name": "Thegram",
-  "version": "5.24.0",
+  "version": "5.24.3",
   "category": "Productivity",
   "connectionType": "MCP server",
   "mcpEndpoint": "https://vault.thegram.one/mcp",
